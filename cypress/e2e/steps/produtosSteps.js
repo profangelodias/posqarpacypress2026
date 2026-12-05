@@ -2,6 +2,7 @@ import { Given, When, Then } from "@badeball/cypress-cucumber-preprocessor";
 import LoginPage from "../../support/pages/LoginPage";
 import ProductsPage from "../../support/pages/ProductsPage";
 import AuthActions from "../../support/actions/authActions";
+
 Given("que estou logado na vitrine de produtos sem padrao com o perfil {string}", (perfil) => {
   // DOR 1: Repetindo todos os cy.get() de login que já tínhamos feito no outro arquivo!
   cy.visit("/");
@@ -29,7 +30,7 @@ Given("que estou logado na vitrine de produtos com o perfil {string}", (perfil) 
   // =========================================================================
   // OPÇÃO 2: USANDO APP ACTIONS (Mais enxuto para pré-condições de negócio!)
   // =========================================================================
-  AuthActions.realizarLoginRapidoComFixture(perfil);
+  cy.login(perfil);
 });
 
 // Nos passos de interação e validação da tela, o Page Object brilha!
