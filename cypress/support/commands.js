@@ -7,24 +7,24 @@
 // commands please read more here:
 // https://on.cypress.io/custom-commands
 // ***********************************************
+
+import LoginPage from "./pages/LoginPage";
+
 //
 //
 // -- This is a parent command --
-import loginPage from './pages/LoginPage.js';
+Cypress.Commands.add("login", (perfil) => {
+  return cy.fixture("usuarios").then((massa) => {
+    const usuario = massa[perfil];
 
-Cypress.Commands.add('login', (perfil) => {
-	return cy.fixture('usuarios').then((massa) => {
-		const usuario = massa[perfil];
-		loginPage.acessarPagina();
-		loginPage.preencherCredenciais(usuario.usuario, usuario.senha);
-		loginPage.clicarEntrar();
-	});
-});
+    if (!usuario) {
+      throw new Error(`Perfil "${perfil}" não encontrado na fixture "usuarios".`);
+    }
 
-Cypress.Commands.add('login_valido', () => {
-	loginPage.acessarPagina();
-	loginPage.preencherCredenciais("standard_user", "secret_sauce");
-	loginPage.clicarEntrar();
+    LoginPage.acessarPagina();
+    LoginPage.preencherCredenciais(usuario.usuario, usuario.senha);
+    LoginPage.clicarEntrar();
+  });
 });
 //
 //
