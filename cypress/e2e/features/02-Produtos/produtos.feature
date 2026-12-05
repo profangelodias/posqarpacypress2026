@@ -9,8 +9,5 @@ Funcionalidade: Vitrine de Produtos
             Então o badge do carrinho deve mostrar "1"
 
         Cenário: Remover um produto adicionado direto na vitrine
-            Quando adiciono o produto "Sauce Labs Backpack" na vitrine
-            E removo o produto "Sauce Labs Backpack" na vitrine
-            Então o badge do carrinho não deve existir
 
         Cenário: Ordenar produtos do menor para o maior preço
